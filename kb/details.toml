@@ -1,0 +1,7 @@
+# The forms an agent is made of, the same at every vendor. Words: lang/*/details.toml.
+[tool-schema]
+[tool-call-msg]
+[tool-result-msg]
+[span]
+[trace]
+[chunk-id]

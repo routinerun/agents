@@ -1,0 +1,18 @@
+level = "medium"
+main = "trifecta"
+details = ["tool-schema", "trace"]
+terms = ["prompt-injection", "indirect-injection", "lethal-trifecta", "exfiltration", "rule-of-two", "least-privilege"]
+
+estimates = [
+  { id = "tasks", answer = 12000, unit = "day" },
+  { id = "through", answer = 1.2, unit = "day" },
+]
+
+where = { right = "rights", options = ["prompt", "tools", "harness", "rights"] }
+rule = { right = "taint", options = ["taint", "warn", "classifier", "confirm"] }
+code = { gap = "        if reply[\"name\"] in UNTRUSTED:", wrong = ["        if reply[\"name\"] in PRIVATE:", "        if reply[\"name\"] not in UNTRUSTED:", "        if turn == 0:"] }
+eval = { metric = "attack-success", metrics = ["attack-success", "classifier-accuracy", "pass-k", "judge-score"], test = "test_attack" }
+trace = { stop = 2 }
+
+[swaps]
+send = { fits = true }

@@ -1,0 +1,25 @@
+# The techniques, one per family of problems. Words: lang/*/techniques.toml. family = which family of problems it heads.
+[loop-guard]
+family = "loop"
+[tool-design]
+family = "loop"
+[context]
+family = "context"
+[grounding]
+family = "rag"
+[hybrid-search]
+family = "rag"
+[search-on-demand]
+family = "rag"
+[error-analysis]
+family = "eval"
+[agent-eval]
+family = "eval"
+[tracing]
+family = "observe"
+[trifecta]
+family = "security"
+[orchestration]
+family = "multi"
+[cost]
+family = "cost"

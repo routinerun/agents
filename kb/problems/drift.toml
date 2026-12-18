@@ -1,0 +1,18 @@
+level = "easy"
+main = "grounding"
+details = ["chunk-id", "span"]
+terms = ["chunk", "top-k", "hallucination", "grounding", "faithfulness", "recall-at-k"]
+
+estimates = [
+  { id = "context", answer = 4000000, unit = "tok" },
+  { id = "judge", answer = 460000, unit = "tok" },
+]
+
+where = { right = "harness", options = ["prompt", "harness", "search", "rights"] }
+rule = { right = "cite-or-refuse", options = ["cite-or-refuse", "bigger-model", "more-chunks", "cold"] }
+code = { gap = "    return all(n in re.findall(r\"\\d+\", source) for n in numbers)", wrong = ["    return any(n in re.findall(r\"\\d+\", source) for n in numbers)", "    return all(n in re.findall(r\"\\d+\", text) for n in numbers)", "    return all(n in source for n in numbers)"] }
+eval = { metric = "faithfulness", metrics = ["faithfulness", "recall-k", "answer-length", "latency"], test = "test_wrong_number" }
+trace = { stop = 3 }
+
+[swaps]
+found = { fits = false }

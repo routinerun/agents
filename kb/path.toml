@@ -1,0 +1,3 @@
+# The order of learning. Two paths: "fix" (incidents) and "measure" (evals); see notes/plan.md.
+# The pilot: three problems of the fix path.
+order = ["loop", "drift", "trifecta"]

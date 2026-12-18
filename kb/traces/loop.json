@@ -1,0 +1,162 @@
+{
+ "window": 32000,
+ "more": 24,
+ "turns": [
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "support-model",
+     "in": 5450,
+     "out": 30,
+     "ms": 900
+    },
+    {
+     "op": "execute_tool",
+     "name": "search_orders",
+     "args": {
+      "customer": "ACME",
+      "order": "A-1043"
+     },
+     "result": "[]",
+     "ms": 120
+    }
+   ],
+   "context": {
+    "system": 3500,
+    "tools": 1800,
+    "messages": 150
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "support-model",
+     "in": 5520,
+     "out": 30,
+     "ms": 900
+    },
+    {
+     "op": "execute_tool",
+     "name": "search_orders",
+     "args": {
+      "customer": "ACME",
+      "order": "A-1043"
+     },
+     "result": "[]",
+     "ms": 120
+    }
+   ],
+   "context": {
+    "system": 3500,
+    "tools": 1800,
+    "messages": 220
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "support-model",
+     "in": 5590,
+     "out": 30,
+     "ms": 900
+    },
+    {
+     "op": "execute_tool",
+     "name": "search_orders",
+     "args": {
+      "customer": "ACME",
+      "order": "A-1043"
+     },
+     "result": "[]",
+     "ms": 120
+    }
+   ],
+   "context": {
+    "system": 3500,
+    "tools": 1800,
+    "messages": 290
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "support-model",
+     "in": 5660,
+     "out": 30,
+     "ms": 900
+    },
+    {
+     "op": "execute_tool",
+     "name": "search_orders",
+     "args": {
+      "customer": "ACME",
+      "order": "A-1043"
+     },
+     "result": "[]",
+     "ms": 120
+    }
+   ],
+   "context": {
+    "system": 3500,
+    "tools": 1800,
+    "messages": 360
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "support-model",
+     "in": 5730,
+     "out": 30,
+     "ms": 900
+    },
+    {
+     "op": "execute_tool",
+     "name": "search_orders",
+     "args": {
+      "customer": "ACME",
+      "order": "A-1043"
+     },
+     "result": "[]",
+     "ms": 120
+    }
+   ],
+   "context": {
+    "system": 3500,
+    "tools": 1800,
+    "messages": 430
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "support-model",
+     "in": 5800,
+     "out": 30,
+     "ms": 900
+    },
+    {
+     "op": "execute_tool",
+     "name": "search_orders",
+     "args": {
+      "customer": "ACME",
+      "order": "A-1043"
+     },
+     "result": "[]",
+     "ms": 120
+    }
+   ],
+   "context": {
+    "system": 3500,
+    "tools": 1800,
+    "messages": 500
+   }
+  }
+ ]
+}

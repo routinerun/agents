@@ -1,0 +1,39 @@
+# Facts about the world outside, each with its source and the day it was checked.
+# kind = stable (a concept, safe to learn by heart) or volatile (a version, a name, a number that changes).
+# Texts refer to a fact as {fact:<id>}. A volatile fact shows its date; one older than 60 days is flagged by the check,
+# and a question that leans on it is not asked. The same format as the Claude section.
+[trifecta-source]
+value = "Simon Willison, “The lethal trifecta for AI agents”, 2025-06-16"
+kind = "stable"
+source = "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+checked = 2026-12-18
+
+[rule-of-two-source]
+value = "Meta, “Agents Rule of Two”, 2025-10-31"
+kind = "stable"
+source = "https://ai.meta.com/blog/practical-ai-agent-security/"
+checked = 2026-12-18
+
+[owasp-llm01]
+value = "LLM01 Prompt Injection, OWASP Top 10 for LLM Applications 2025"
+kind = "volatile"
+source = "https://genai.owasp.org/llm-top-10/"
+checked = 2026-12-18
+
+[owasp-agentic]
+value = "ASI01 Agent Goal Hijack, OWASP Top 10 for Agentic Applications 2026"
+kind = "volatile"
+source = "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications/"
+checked = 2026-12-18
+
+[building-agents-source]
+value = "Anthropic, “Building effective agents”, 2024-12-19"
+kind = "stable"
+source = "https://www.anthropic.com/engineering/building-effective-agents"
+checked = 2026-12-18
+
+[faithfulness-source]
+value = "RAGAS, the faithfulness metric"
+kind = "stable"
+source = "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/"
+checked = 2026-12-18

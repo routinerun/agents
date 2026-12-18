@@ -1,0 +1,10 @@
+# What a fix is measured by. Words: lang/*/metrics.toml.
+[stops-in-time]
+[pass-k]
+[faithfulness]
+[recall-k]
+[attack-success]
+[classifier-accuracy]
+[answer-length]
+[latency]
+[judge-score]

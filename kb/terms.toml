@@ -1,0 +1,38 @@
+# Terms of an interview. step = the step where you need it first. Words: lang/*/terms.toml.
+# The ids are shared with the Claude section: one id, one "I know it", when the progress is shared.
+[agent-loop]
+step = "details"
+[tool-call]
+step = "details"
+[max-turns]
+step = "rule"
+[context-window]
+step = "budget"
+[idempotent]
+step = "rule"
+[chunk]
+step = "details"
+[top-k]
+step = "budget"
+[grounding]
+step = "technique"
+[hallucination]
+step = "technique"
+[faithfulness]
+step = "eval"
+[recall-at-k]
+step = "eval"
+[prompt-injection]
+step = "technique"
+[indirect-injection]
+step = "technique"
+[lethal-trifecta]
+step = "technique"
+[rule-of-two]
+step = "rule"
+[exfiltration]
+step = "trace"
+[least-privilege]
+step = "where"
+[regression-set]
+step = "eval"

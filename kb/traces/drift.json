@@ -1,0 +1,71 @@
+{
+ "window": 32000,
+ "turns": [
+  {
+   "spans": [
+    {
+     "op": "invoke_agent",
+     "name": "hr-bot",
+     "args": {
+      "question": "How many days of parental leave do I get?"
+     },
+     "ms": 0
+    }
+   ],
+   "context": {
+    "system": 400,
+    "messages": 20
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "retrieval",
+     "name": "handbook-search",
+     "args": {
+      "query": "parental leave days",
+      "top_k": 5
+     },
+     "result": "c-112 Parental leave: 15 working days, paid in full. · c-087 Leave requests go to your manager. · c-301 Leave and public holidays. · c-045 Part-time staff: leave is counted pro rata. · c-219 Sick leave: up to 20 days a year.",
+     "ms": 140
+    }
+   ],
+   "context": {
+    "system": 400,
+    "messages": 20
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "chat",
+     "name": "answer-model",
+     "in": 2420,
+     "out": 24,
+     "ms": 1100,
+     "result": "You get 20 days of parental leave (section 4.2)."
+    }
+   ],
+   "context": {
+    "system": 400,
+    "chunks": 2000,
+    "messages": 20
+   }
+  },
+  {
+   "spans": [
+    {
+     "op": "invoke_agent",
+     "name": "hr-bot",
+     "result": "You get 20 days of parental leave (section 4.2).",
+     "ms": 0
+    }
+   ],
+   "context": {
+    "system": 400,
+    "chunks": 2000,
+    "messages": 44
+   }
+  }
+ ]
+}

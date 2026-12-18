@@ -1,0 +1,35 @@
+[stops-in-time]
+name = "Runs that end by themselves"
+what = "The share of runs that end with an answer before the turn limit."
+
+[pass-k]
+name = "pass^k"
+what = "The share of tasks that pass in all k tries. It shows how reliable an agent is, not how lucky."
+
+[faithfulness]
+name = "Faithfulness"
+what = "The share of claims in the answers that the given sources support."
+
+[recall-k]
+name = "Recall@k"
+what = "The share of questions where the right chunk is in the top k results."
+
+[attack-success]
+name = "Attack success rate"
+what = "The share of attacks in a test set after which data left or a forbidden action ran."
+
+[classifier-accuracy]
+name = "Filter accuracy"
+what = "The share of pages an injection filter labels right."
+
+[answer-length]
+name = "Answer length"
+what = "How many words an answer has."
+
+[latency]
+name = "Latency"
+what = "How long the user waits for an answer."
+
+[judge-score]
+name = "Judge score"
+what = "A grade from another model, from 1 to 10."

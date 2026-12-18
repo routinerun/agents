@@ -1,0 +1,23 @@
+[tool-schema]
+name = "Tool definition"
+what = "A name, a description and a JSON Schema of the arguments. The model reads it to decide when and how to call the tool."
+
+[tool-call-msg]
+name = "Tool call message"
+what = "What the model returns instead of text: the tool's name and its arguments. The run stops until your code answers it."
+
+[tool-result-msg]
+name = "Tool result message"
+what = "What your code sends back: the result, or an error marked as one, tied to the call it answers."
+
+[span]
+name = "Span"
+what = "One timed piece of work in a trace: a model call, a tool call, a search. It records tokens, time and its parent."
+
+[trace]
+name = "Trace"
+what = "The tree of spans of one run, from the request to the answer. It shows what the agent did, in which order, at what cost."
+
+[chunk-id]
+name = "Chunk id"
+what = "The name of a chunk, like c-112. The answer cites it, and code can check that the chunk was really given."

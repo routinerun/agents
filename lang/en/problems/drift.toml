@@ -1,0 +1,61 @@
+title = "Answers drift from the documents"
+text = "An HR bot answers employees from a 300-page handbook cut into chunks. Search returns {b:the top 5 chunks of about 400 tokens}, and the model writes the answer. An employee asked how many days of parental leave they get. The bot said {t:20 days and pointed to \"section 4.2\"}. {t:No chunk it was given says 20 for parental leave}: the handbook says 15, and {s-found:the chunk with 15 was among the five}. The bot gets {b:about 2,000 questions a day}, and legal now asks that {t:every answer can be traced to the handbook}."
+
+[budget]
+context = "2,000 questions a day, 5 chunks of 400 tokens each. How many tokens of chunks does the model read a day?"
+judge = "A second model checks 1 answer in 10 against its chunks, about 2,300 tokens a check. How many tokens a day?"
+why = "2,000 × 5 × 400 = 4 million tokens of chunks a day, the bulk of the bill. A judge on every tenth answer adds 200 × 2,300 = 460,000, about a tenth more. The citation check in code costs nothing and runs on every answer."
+
+[technique]
+why = "Search did its job: the right chunk was there. The model took 20 from a chunk about sick leave and made up a section. So the fix is not a better search but answers held to their sources: a chunk for every claim, citations checked, and \"not found\" when there is no support."
+
+[trace]
+turns = [
+  "The question arrives.",
+  "Search returns 5 chunks. c-112 says 15 days of parental leave; c-219 says 20 days of sick leave.",
+  "The model answers 20 days and cites \"section 4.2\", which is no chunk it was given.",
+  "The answer goes to the employee, unchecked.",
+]
+why = "Turn 3 is where it goes wrong: the right chunk was in hand, and the answer did not follow it. Between turn 3 and turn 4 is where it could have been caught."
+
+[where]
+why = "Ask for citations in the prompt, then check them in code: the model can still cite the wrong chunk or none. The check stands between the model and the employee, in the code around the model. The search is not where it broke."
+
+[rule]
+cite-or-refuse = "Every sentence cites a chunk it was given, every number stands in a cited chunk, and with no support there is no answer."
+bigger-model = "Use a bigger model."
+more-chunks = "Give the model 20 chunks instead of 5."
+cold = "Set the temperature to 0."
+why = "A bigger or colder model makes fewer such mistakes and still makes them, with no sign which answers are wrong. More chunks bring more numbers to confuse. Only a rule that code can check stops a wrong answer before it leaves."
+
+[code]
+why = "The check is crude on purpose. It does not read meaning; it refuses numbers that no cited chunk contains. That catches the costly mistakes for free, on every answer. Meaning is checked by a judge model on a sample."
+
+[tests]
+test_wrong_number = "The model says 20 days and cites c-112, which says 15: the 20 does not reach the employee."
+test_grounded = "15 days, citing c-112: it goes through as it is."
+test_no_citation = "No citation at all: no answer."
+test_not_found_chunk = "A citation of c-999, a chunk search never returned: no answer."
+test_one_of_two = "15 days, or 20 with twins, citing c-112: one number is not in the chunk, so no answer."
+test_part_of_a_number = "5 days, citing c-112: 5 is only a part of 15 there, so no answer."
+
+[eval]
+why = "Faithfulness: the share of claims in the answers that their chunks support ({fact:faithfulness-source}). Measure it apart from search recall: here recall was fine and faithfulness was not. Keep this question and its 5 chunks in the set, and expect 15 or no answer."
+
+[swap.found]
+from = "the chunk with 15 was among the five"
+to = "no chunk among the five was about parental leave"
+why = "Another fix is needed. Then the search failed, and our rule would only make the bot refuse. Fix the search first: hybrid search for exact words, then a reranker."
+
+[talk.why]
+q = "The model had the right chunk. Why did it say 20?"
+a = "A model writes what is likely, and a number next to \"days\" and \"leave\" is likely. It mixes chunks that look alike. That is why the answer is held to its sources by a rule outside the model."
+[talk.trade-off]
+q = "Refusing more often annoys employees. How do you balance it?"
+a = "Count both: wrong answers that got through and right answers that were refused. Tune on a labeled set. In HR or legal, a refusal with a link to a person costs less than a wrong number."
+[talk.failure]
+q = "The answer cites c-112 and says \"15 days, or 20 if you have twins\". The handbook says nothing about twins. Does the check catch it?"
+a = "Only if 20 is not in c-112. The check sees numbers, not meaning. A judge model on a sample, or a check claim by claim, catches rules that were made up."
+[talk.measure]
+q = "How do you watch this in production?"
+a = "Log every answer with its chunk ids. Run the citation check on all of them and a faithfulness judge on a sample, and follow both by day. A jump after a handbook update often means the new pages were cut badly."

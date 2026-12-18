@@ -1,0 +1,22 @@
+# Facts of one problem, no words. Its words: lang/<language>/problems/loop.toml.
+level = "easy"
+main = "loop-guard"
+details = ["tool-schema", "tool-call-msg", "tool-result-msg"]
+terms = ["agent-loop", "tool-call", "context-window", "max-turns", "idempotent"]
+
+# the estimates of the budget step: answer in unit, the wrong options are ×0.1, ×10, ×100 of it
+estimates = [
+  { id = "spent", answer = 180000, unit = "tok" },
+  { id = "guarded", answer = 12000, unit = "tok" },
+]
+
+where = { right = "harness", options = ["prompt", "tools", "harness", "search"] }
+rule = { right = "same-call", options = ["same-call", "same-tool", "empty", "fewer-turns"] }
+# the line of code/loop/fix.py that the check leaves out, and lines that look right and fail a test
+code = { gap = "        if seen[key] >= 2:", wrong = ["        if seen[key] > 2:", "        if turn >= 2:", "        if seen.get(reply[\"name\"]):"] }
+eval = { metric = "stops-in-time", metrics = ["stops-in-time", "pass-k", "answer-length", "latency"], test = "test_stuck" }
+trace = { stop = 2 }
+
+# a word of the statement changes: does our fix still fit? The words: [swap.<id>] in lang.
+[swaps]
+args = { fits = true }

@@ -1,0 +1,166 @@
+# The words of the page. The words of the shared engine (check, copy, sync) are in core/lang; any of them can be said here differently.
+
+[page]
+title = "AI agents, step by step | Routine Run"
+description = "Incidents from the life of an AI agent: it loops, it drifts from the documents, a web page takes it over. Ten steps each, from the symptom to the fix, the test and the interview questions. What you know comes back as a question."
+
+[nav]
+label = "Sections"
+learn = "Learn"
+check = "Check"
+techniques = "Techniques"
+terms = "Terms"
+facts = "Facts"
+
+[foot]
+up = "All sections"
+lang = "Language"
+theme = "Light or dark"
+code = "The code is open on GitHub"
+method = "Built on the Routine Run method: one step at a time, what you know folds away, your head is for decisions."
+own = "Every incident and explanation here is our own, for any vendor. Facts that change, like versions and names, show the day we checked them."
+
+[learn]
+intro = "Things that go wrong with AI agents, one incident at a time: the symptom, the run, the fix, the test. Every incident goes through the same ten steps. Mark what you know: it folds away here and in the next incidents, and comes back as a question in 1, 3, 7, 16, 35 and 90 days."
+path = "The path"
+pathnote = "A pilot of three incidents. The plan has 27 incidents to fix and 32 situations about measuring."
+go = "Go on learning"
+start = "Start learning"
+passed = "passed"
+steps = "{n} of {all} steps"
+met = "Passed {n} of {all}"
+next = "Next step"
+nextproblem = "Next incident"
+done = "Every step of this incident is marked. It comes back in the check."
+
+[level]
+easy = "easy"
+medium = "medium"
+hard = "hard"
+
+[problem]
+steps = "Steps"
+statement = "The incident"
+marked = "The marked words answer this step."
+nomarks = "No words of the incident answer this step directly."
+
+[step.details]
+name = "Details"
+ask = "What is it made of?"
+[step.terms]
+name = "Terms"
+ask = "Which words will you hear?"
+[step.budget]
+name = "Budget"
+ask = "What does a run cost?"
+how = "Count what one run costs before you change it: tokens a turn times turns, runs a day. A fix that adds a model call is paid on every run; a fix that adds a line of code is free."
+[step.technique]
+name = "Technique"
+ask = "Which technique fixes it?"
+how = "Read the symptom, not the cause somebody guessed. Which words say what went wrong: the same call again, a number the sources do not say, text from outside that gave an order? Those words pick the technique."
+[step.trace]
+name = "Trace"
+ask = "Where did the run go wrong?"
+how = "Walk the run turn by turn and find the first turn where a careful person would have stopped. The cause is there or just before it, not at the end where it blew up."
+[step.where]
+name = "Where"
+ask = "In which layer does the fix go?"
+how = "Fix it in the cheapest layer that can enforce it. A prompt asks, code makes sure. If the model could ignore the fix, it belongs in code or in permissions."
+[step.rule]
+name = "Rule"
+ask = "Which rule stops it?"
+[step.code]
+name = "Code"
+ask = "What does the fix look like?"
+[step.eval]
+name = "Test"
+ask = "How do you know it is fixed?"
+[step.talk]
+name = "Interview"
+ask = "What will the interviewer ask?"
+
+[how]
+title = "How to do this step in any incident"
+
+[techniques]
+title = "Techniques"
+lead = "Twelve techniques the incidents come down to. Each says what it does, which words of an incident point to it, and why it works."
+idea = "What it does:"
+signs = "The words that point to it:"
+why = "Why it works:"
+in = "In the incidents:"
+none = "No incident of the pilot yet."
+
+[terms]
+title = "Terms"
+lead = "The words an interviewer says, with a small example. Grouped by the step where you need them first. Then the forms an agent is made of, and what fixes are measured by."
+details = "What an agent is made of"
+metrics = "What a fix is measured by"
+
+[facts]
+title = "Facts that change"
+lead = "Names, versions and dates from the world outside, each with its source and the day we checked it. A fact that changes is never asked in the check: it is shown with its date, so you know how old it is."
+checked = "checked"
+stale = "older than 60 days, being checked again"
+source = "source"
+stable = "a concept, safe to learn"
+volatile = "changes, shown with its date"
+
+[units]
+tok = "tokens"
+day = "a day"
+
+[own]
+estimates = "On a napkin"
+start = "As it was"
+fix = "The fix"
+run = "Run the tests"
+tests = "Tests"
+reset = "Back to the code as it was"
+showfix = "Show the fix"
+loading = "Loading Python, about 6 MB the first time…"
+running = "Running…"
+slow = "Stopped after {n} seconds: the code may loop forever."
+failed = "Python did not load. Check the connection."
+error = "The code does not load:"
+passed = "{n} of {all} tests pass"
+edit = "Change the code and run the tests. It runs in your browser, against a stand-in model: no key, no network."
+metric = "Measure"
+test = "The test that proves it"
+fits = "Our fix still fits"
+nofit = "Another fix is needed"
+swaps = "What if a word changes?"
+chosen = "The right one"
+
+[trace]
+turn = "Turn {n}"
+next = "Next turn"
+back = "Back"
+reset = "Before the first turn"
+before = "The run has not started. Press Next turn."
+context = "In the context window"
+window = "{n} of {all} tokens"
+more = "…and {n} more turns like this."
+in = "in"
+out = "out"
+ms = "ms"
+system = "system prompt"
+tools = "tool definitions"
+messages = "messages and results"
+chunks = "chunks"
+
+[ask]
+detail = "What is it?"
+term = "What does it mean?"
+metric = "What does it measure?"
+how = "How do you do this step in any incident?"
+technique = "What does this technique do?"
+signs = "Which words of an incident point to it?"
+pick = "Which technique fixes it?"
+turn = "At which turn should it have stopped?"
+where = "In which layer does the fix go?"
+rule = "Which rule stops it?"
+gap = "Which line goes in the gap?"
+eval = "What do you measure to know it is fixed?"
+talk = "Which answer is about this incident?"
+swap = "Does our fix still fit?"
