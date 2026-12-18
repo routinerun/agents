@@ -98,12 +98,17 @@ def shared():
     for x, f in facts.items():
         if not (f.get("source") and f.get("checked") and f.get("kind") in ("stable", "volatile")):
             out.append(f"facts: {x} needs source, checked and kind = stable or volatile")
-        elif kb.stale(f):
-            out.append(f"facts: {x} was checked on {f['checked']}, more than {kb.STALE} days ago: check it again")
     return out
 
 
+def stale():
+    """Facts checked too long ago. Not an error, the page shows them with their date: a reminder to check them again."""
+    return [f"facts: {x} was checked on {f['checked']}, more than {kb.STALE} days ago: check it again"
+            for x, f in kb.table("facts").items() if f.get("checked") and kb.stale(f)]
+
+
 if __name__ == "__main__":
+    print(*stale(), sep="\n", file=sys.stderr) if stale() else None
     wrong = shared() + [x for pid in kb.path() for x in problem(pid)]
     print(*wrong, sep="\n") if wrong else print("all right:", len(kb.path()), "incidents")
     sys.exit(1 if wrong else 0)
