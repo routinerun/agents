@@ -16,7 +16,7 @@ const spanView = (s) => `<li class="span op-${s.op}"><span class="op">${esc(s.op
 // at = how many turns are shown: 0 is before the first one.
 function traceView(pid, at) {
   const t = D.traces[pid], turns = t.turns, notes = X.problems[pid].trace.turns, last = at === turns.length;
-  const body = at ? `<h3>${esc(txt("trace.turn", { n: at }))}</h3><ul class="spans">${turns[at - 1].spans.map(spanView).join("")}</ul><p>${esc(notes[at - 1])}</p>${last && t.more ? `<p class="soft">${esc(txt("trace.more", { n: t.more }))}</p>` : ""}<h3>${esc(txt("trace.context"))}</h3>${contextBar(turns[at - 1].context, t.window)}`
+  const body = at ? `<h3>${esc(txt("trace.turn", { n: at }))}</h3><ul class="spans">${turns[at - 1].spans.map(spanView).join("")}</ul><p>${say(notes[at - 1])}</p>${last && t.more ? `<p class="soft">${esc(txt("trace.more", { n: t.more }))}</p>` : ""}<h3>${esc(txt("trace.context"))}</h3>${contextBar(turns[at - 1].context, t.window)}`
     : `<p class="soft">${esc(txt("trace.before"))}</p>`;
   return `<div class="trace" data-trace="${pid}">${dashes(turns.length, at - 1, txt("trace.turn", { n: at }))}
     <p class="tools"><button class="btn main" data-turn="${at + 1}"${last ? " disabled" : ""}>${esc(txt("trace.next"))}</button><button class="btn" data-turn="${at - 1}"${at ? "" : " disabled"}>${esc(txt("trace.back"))}</button><button class="btn flat" data-turn="0"${at ? "" : " disabled"}>${esc(txt("trace.reset"))}</button></p>${body}</div>`;

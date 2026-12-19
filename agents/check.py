@@ -85,6 +85,29 @@ def problem(pid):
     return out
 
 
+def ref(kind, name):
+    """Where a [words](kind-id) link of a text may lead: a card of the page."""
+    tables = {"detail": "details", "term": "terms", "metric": "metrics", "t": "techniques"}
+    return kind in tables and name in kb.table(tables[kind])
+
+
+# What is asked or picked, not read as an explanation: questions, options, names of tests, the words of a swap.
+# Their marks are checked, but they need no strong key word.
+ASKED = re.compile(r"\.(budget\.(?!why)[\w-]+|rule\.(?!why)[\w-]+|tests\.\w+|talk\.[\w-]+\.q|swap\.[\w-]+\.(from|to))$")
+
+
+def texts():
+    """The key words of every text: two levels and links, the rule of learn-core. The incident's own text has its own marks."""
+    out = []
+    for f in sorted(kb.ROOT.glob("lang/*/**/*.toml")):
+        if f.name == "page.toml":
+            continue
+        said = {k: v for k, v in kb.toml(f).items() if k not in ("text", "title")}
+        at = str(f.relative_to(kb.ROOT / "lang"))
+        out += [x for x in kb.learncore_marks(said, at, ref) if not (x.endswith("no **strong** key word") and ASKED.search(x.split(":")[0]))]
+    return out
+
+
 def shared():
     out = []
     for lang in kb.LANGS:
@@ -109,6 +132,6 @@ def stale():
 
 if __name__ == "__main__":
     print(*stale(), sep="\n", file=sys.stderr) if stale() else None
-    wrong = shared() + [x for pid in kb.path() for x in problem(pid)]
+    wrong = shared() + texts() + [x for pid in kb.path() for x in problem(pid)]
     print(*wrong, sep="\n") if wrong else print("all right:", len(kb.path()), "incidents")
     sys.exit(1 if wrong else 0)

@@ -6,34 +6,34 @@ text = "Our support agent answers questions about orders with three tools: searc
 [budget]
 spent = "30 turns, about 6,000 tokens each. How many input tokens did this one question burn?"
 guarded = "A guard ends the run at the second identical call: two model calls. How many input tokens then?"
-why = "30 × 6,000 = 180,000 tokens for an answer the customer could not use. With the guard: 2 × 6,000 = 12,000, fifteen times less. If 1 question in 100 loops, out of 10,000 a day, the loops cost as much as 1,000 good answers of three turns."
+why = "30 × 6,000 = *180,000 tokens* for an answer the customer could not use. With the guard: 2 × 6,000 = *12,000*, **fifteen times less**. If 1 question in 100 loops, out of 10,000 a day, the loops cost **as much as 1,000 good answers** of three turns."
 
 [technique]
-why = "A loop is the model asking for the same thing and getting the same answer: nothing new can come from the third try. The model does not notice it, it sees every turn as a fresh chance. The code that runs the loop sees every call, so it can count."
+why = "A loop is the model asking for the same thing and getting the same answer: **nothing new can come from the third try**. The model *does not notice it*, it sees every turn as a fresh chance. The code that runs the loop sees every call, **so it can count**."
 
 [trace]
 turns = [
-  "The model asks for search_orders. The tool answers []: there is no such order. Fair so far: the order might have existed.",
-  "The same call with the same arguments. Nothing has changed since turn 1, so nothing new can come back.",
+  "The model asks for search_orders. The tool answers []: **there is no such order**. *Fair so far*: the order might have existed.",
+  "The same call with the same arguments. **Nothing has changed since turn 1**, so nothing new can come back.",
   "Again.",
-  "Again. The history grows by a few tokens; the system prompt and the tools are sent in full every time.",
+  "Again. The history grows by a few tokens; the system prompt and the tools are **sent in full every time**.",
   "Again.",
   "Again.",
 ]
-why = "Turn 2 is where it should stop: the first repeat of a call that already returned. Everything after it is paid for and useless."
+why = "**Turn 2** is where it should stop: *the first repeat of a call that already returned*. Everything after it is paid for and useless."
 
 [where]
-why = "The model cannot be trusted to count its own repeats, and a line in the prompt only asks. The loop is your code: it sees every call and can end the run for sure. The tool can help too: \"No order A-1043, ask the customer to check the number\" gives the model something to say."
+why = "The model *cannot be trusted to count its own repeats*, and a line in the prompt *only asks*. **The loop is your code**: it sees every call and **can end the run for sure**. *The tool can help too*: \"No order A-1043, ask the customer to check the number\" gives the model something to say."
 
 [rule]
 same-call = "The same tool with the same arguments a second time: end the run and tell the user what is missing."
 same-tool = "The same tool a second time: end the run."
 empty = "An empty result: end the run."
 fewer-turns = "Lower the turn limit from 30 to 10."
-why = "The same tool alone would break paging, where every call asks for the next page. An empty result is often a fair answer the model should use. A lower limit only makes the waste smaller. The arguments are what say that nothing changed."
+why = "The same tool alone would *break paging*, where every call asks for the next page. An empty result is often *a fair answer* the model should use. A lower limit *only makes the waste smaller*. **The arguments** are what say that nothing changed."
 
 [code]
-why = "The key is the tool and its arguments, sorted, so {\"a\": 1, \"b\": 2} and {\"b\": 2, \"a\": 1} are one call. The guard ends the run the second time, before the tool runs again, and gives the customer a sentence they can act on."
+why = "The key is the tool and its arguments, *sorted*, so {\"a\": 1, \"b\": 2} and {\"b\": 2, \"a\": 1} are one call. The guard ends the run **the second time, before the tool runs again**, and gives the customer *a sentence they can act on*."
 
 [tests]
 test_stuck = "A stuck model that asks for the same call forever: the run ends by the second call, the tool runs once, the customer gets a real answer."
@@ -41,22 +41,22 @@ test_pages = "Paging with cursor 0, 1, 2: all three calls run, then the answer."
 test_plain = "One call, then an answer: nothing changes."
 
 [eval]
-why = "Count the runs that end by themselves, with an answer, before the turn limit. Keep the stuck model of the first test in the regression set: every change of the prompt or the tools must still stop it at turn 2."
+why = "Count [the runs that end by themselves](metric-stops-in-time), with an answer, before the [turn limit](term-max-turns). Keep the stuck model of the first test in the [regression set](term-regression-set): every change of the prompt or the tools **must still stop it at turn 2**."
 
 [swap.args]
 from = "The arguments never changed"
 to = "Every call asked for the next page"
-why = "Our fix still fits. A new cursor makes new arguments, so the guard lets paging through. A guard on the tool name alone would cut it at page 2."
+why = "Our fix still fits. A new cursor makes new arguments, so **the guard lets paging through**. A guard on the tool name alone *would cut it at page 2*."
 
 [talk.why]
 q = "Why not tell the model in the prompt not to repeat itself?"
-a = "It helps a little and fails at the worst moment: a model stuck on a bad idea is exactly the model that ignores advice. The code that runs the loop sees every call and can stop it for sure."
+a = "It helps a little and *fails at the worst moment*: a model stuck on a bad idea is *exactly the model that ignores advice*. The code that runs the loop sees every call and **can stop it for sure**."
 [talk.trade-off]
 q = "Why not just set the turn limit to 5?"
-a = "Some honest tasks need 20 turns, like reading a long list page by page. A low limit cuts them, and a loop still burns 5 turns. Keep a generous limit as the last fence, and stop repeats early."
+a = "Some honest tasks need *20 turns*, like reading a long list page by page. A low limit cuts them, and a loop still burns 5 turns. Keep a [generous limit](term-max-turns) as *the last fence*, and **stop repeats early**."
 [talk.failure]
 q = "The model now asks for order \"A-1043 \" and then \"a-1043\". What happens?"
-a = "The arguments differ, so the guard lets them through. Normalize what the tool treats as the same, like spaces and case, before you build the key, and add a small budget of calls per tool as a second fence."
+a = "The arguments differ, so the guard lets them through. **Normalize what the tool treats as the same**, like *spaces and case*, before you build the key, and add a small budget of calls per tool as *a second fence*."
 [talk.measure]
 q = "How do you know in production that the fix works?"
-a = "From the traces: the share of runs that hit the turn limit falls to near zero, and the guard's own stops are few and on missing data. Alert when one tool runs more than a few times in one run."
+a = "From the [traces](detail-trace): the share of runs that hit the turn limit **falls to near zero**, and the guard's own stops are few and *on missing data*. *Alert* when one tool runs more than a few times in one run."

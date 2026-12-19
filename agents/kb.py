@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "core"))
-from learncore import languages, toml  # noqa: E402,F401
+from learncore import languages, toml, marks as learncore_marks  # noqa: E402,F401
 
 KB, CODE = ROOT / "kb", ROOT / "code"
 LANGS = ["en", "ru"]                       # the first is built into the markup

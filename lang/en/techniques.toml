@@ -2,72 +2,72 @@
 
 [loop-guard]
 name = "Loop guard"
-idea = "Count the calls in the code that runs the loop. The same call with the same arguments a second time ends the run; a generous turn limit is the last fence."
+idea = "*Count the calls* in the code that runs the loop. The same call with the same arguments **a second time ends the run**; a generous [turn limit](term-max-turns) is *the last fence*."
 signs = "the same tool again, the same arguments, the same result, the turn limit was hit"
-why = "Nothing new can come from repeating a call that already returned. The model does not notice its own loop; the loop's code sees every call."
+why = "Nothing new can come from repeating a call that already returned. The model *does not notice its own loop*; **the loop's code sees every call**."
 
 [tool-design]
 name = "Tool design"
-idea = "Fewer, larger tools with clear names, strict argument schemas, names instead of ids, short answers with pages, and errors that say how to fix the call."
+idea = "**Fewer, larger tools** with clear names, strict argument schemas, names instead of ids, short answers with pages, and *errors that say how to fix the call*."
 signs = "the wrong tool, made-up arguments, a relative path, a huge tool answer, forty tools"
-why = "A tool is an interface for a model. What is easy to misuse will be misused, at scale."
+why = "A tool is an interface for a model. What is easy to misuse **will be misused**, at scale."
 
 [context]
 name = "Context management"
-idea = "Keep the window for what matters now: compact old turns, clear old tool results, keep notes outside the window, give subtasks a clean context."
+idea = "Keep the [window](term-context-window) for **what matters now**: compact old turns, clear old tool results, keep notes outside the window, give subtasks *a clean context*."
 signs = "after an hour it forgot, the window is full, a fact in the middle was ignored"
-why = "The model sees only its window. The more it holds, the worse it finds the part that matters."
+why = "The model sees only its window. The more it holds, **the worse it finds the part that matters**."
 
 [grounding]
 name = "Grounding"
-idea = "Every claim cites a source the model was given; code checks the citations; no support means no answer."
+idea = "Every claim cites a source the model was given; *code checks the citations*; **no support means no answer**."
 signs = "a number the sources do not say, a made-up section, the right document was found, answers must be traced"
-why = "A model writes what is likely, not what is in the sources. Only a rule checked outside the model tells a wrong answer apart before it leaves."
+why = "A model writes **what is likely, not what is in the sources**. Only a rule *checked outside the model* tells a wrong answer apart before it leaves."
 
 [hybrid-search]
 name = "Hybrid search and reranking"
-idea = "Search by words (BM25) and by meaning (embeddings) together, then let a reranker order the best few."
+idea = "Search by words (BM25) and *by meaning (embeddings)* together, then **let a reranker order the best few**."
 signs = "an exact code or name is not found, the right chunk is at place 14 of 20"
-why = "Embeddings miss exact strings, words miss paraphrases. Together they find more, and a reranker puts the right one in the few the model reads."
+why = "*Embeddings miss exact strings*, *words miss paraphrases*. **Together they find more**, and a reranker puts the right one in the few the model reads."
 
 [search-on-demand]
 name = "Search on demand"
-idea = "Let the agent search the live source with tools, like grep or an API, instead of a precomputed index."
+idea = "Let the agent search **the live source** with tools, like grep or an API, instead of a precomputed index."
 signs = "the documents change every hour, the index lags, a code base"
-why = "A tool reads the source as it is now. An index is as old as its last rebuild."
+why = "A tool reads the source as it is now. An index is **as old as its last rebuild**."
 
 [error-analysis]
 name = "Error analysis"
-idea = "Read real traces, write what went wrong in your own words, group the notes, count the groups, and fix the biggest."
+idea = "Read real [traces](detail-trace), write what went wrong *in your own words*, group the notes, **count the groups, and fix the biggest**."
 signs = "we do not know what to measure, complaints differ, one number for everything"
-why = "The failures of your product are not the ones a benchmark lists. Counting them tells you where the effort pays."
+why = "The failures of your product **are not the ones a benchmark lists**. Counting them tells you *where the effort pays*."
 
 [agent-eval]
 name = "Agent evaluation"
-idea = "Run each task several times and require all to pass (pass^k); check the path as well as the result; keep a regression set from real failures."
-signs = "it passed once and fails in production, the answer is right but it deleted a file, a change broke something old"
-why = "An agent is random and takes many steps. One pass proves little, and a right answer can hide a harmful path."
+idea = "Run each task several times and **require all to pass** ([pass^k](metric-pass-k)); *check the path as well as the result*; keep a [regression set](term-regression-set) from real failures."
+signs = "**it passed once and fails in production**, the answer is right but it deleted a file, a change broke something old"
+why = "An agent is random and takes many steps. **One pass proves little**, and *a right answer can hide a harmful path*."
 
 [tracing]
 name = "Tracing"
-idea = "One span per model call and per tool call, with tokens, time and cost, grouped by conversation."
+idea = "**One span per model call and per tool call**, with *tokens, time and cost*, grouped by conversation."
 signs = "slow and nobody knows where, the bill tripled, a bug at message 7 cannot be repeated"
-why = "An agent run is a tree of calls. Without the tree you see only the end, and the cause is somewhere in the middle."
+why = "An agent run is **a tree of calls**. Without the tree you see only the end, and *the cause is somewhere in the middle*."
 
 [trifecta]
 name = "Break the trifecta"
-idea = "Never let one run hold all three: text from outside, the user's private data, and a way to send data out. Take one away, in code."
+idea = "**Never let one run hold all three**: text from outside, the user's private data, and a way to send data out. *Take one away, in code.*"
 signs = "reads web pages or email, can read private data, can send or fetch, a hidden instruction"
-why = "A model cannot tell an order in the data from an order of the user. With all three together, any text it reads can make it leak; without one, the attack has nothing to do."
+why = "A model *cannot tell* an order in the data from an order of the user. With all three together, any text it reads can make it leak; **without one, the attack has nothing to do**."
 
 [orchestration]
 name = "Orchestrator and workers"
-idea = "A lead agent splits wide work into independent parts, gives each worker a clear brief and a clean context, and joins the results."
+idea = "A lead agent splits wide work into *independent parts*, gives each worker a **clear brief and a clean context**, and joins the results."
 signs = "it does not fit in one window, many independent directions, two agents contradict each other"
-why = "Independent parts run in parallel in their own windows. Parts that depend on each other need one agent with the whole context."
+why = "Independent parts run *in parallel* in their own windows. **Parts that depend on each other need one agent** with the whole context."
 
 [cost]
 name = "Cost and latency"
-idea = "Keep a stable prefix so the cache hits, send simple requests to a smaller model, batch what can wait."
-signs = "every turn resends the history, the cache never hits, simple questions go to the big model, overnight jobs at full price"
-why = "Most tokens of an agent are the same prefix sent again. What repeats can be cached, what is simple can be cheap, what can wait can be batched."
+idea = "Keep **a stable prefix so the cache hits**, send simple requests to *a smaller model*, batch what can wait."
+signs = "every turn resends the history, **the cache never hits**, simple questions go to the big model, overnight jobs at full price"
+why = "Most tokens of an agent are **the same prefix sent again**. What repeats *can be cached*, what is simple *can be cheap*, what can wait can be batched."

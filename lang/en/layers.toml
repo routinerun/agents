@@ -1,19 +1,19 @@
 [prompt]
 name = "The prompt"
-what = "What the model is told. It asks; the model may not do it."
+what = "What the model is told. It asks; **the model may not do it**."
 
 [tools]
 name = "The tools"
-what = "What the tools do and say back: their names, arguments, answers and errors."
+what = "What the tools do and say back: their *names, arguments, answers and errors*."
 
 [harness]
 name = "The code around the model"
-what = "The loop that calls the model and runs the tools. It sees every call and can enforce a rule."
+what = "The loop that calls the model and runs the tools. It sees every call and **can enforce a rule**."
 
 [search]
 name = "The search"
-what = "How sources are cut, indexed and found before the model sees them."
+what = "How sources are cut, indexed and found **before the model sees them**."
 
 [rights]
 name = "The permissions"
-what = "Which tools and data a run may touch, given or taken away in code."
+what = "Which tools and data a run may touch, **given or taken away in code**."
